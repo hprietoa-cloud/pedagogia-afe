@@ -244,6 +244,16 @@ dl{margin:0}dt{font:700 17px var(--f-display);margin-top:14px}dd{margin:2px 0 0;
 /* Fons 3D animat: un núvol de punts i dues pilotes en filferro que giren darrere el contingut */
 #bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
 aside,main{position:relative;z-index:1}
+/* Transició 3D entre pàgines: la pàgina entra girant com una porta i els blocs s'aixequen en cascada */
+@keyframes page3d{from{opacity:0;transform:perspective(1400px) rotateY(-14deg) translate3d(40px,0,-120px)}to{opacity:1;transform:none}}
+@keyframes rise3d{from{opacity:0;transform:perspective(900px) rotateX(24deg) translate3d(0,26px,-40px)}to{opacity:1;transform:none}}
+main.flip3d{animation:page3d .6s cubic-bezier(.2,.75,.25,1) both;transform-origin:0 30%}
+main.flip3d>*,main.flip3d .blocks>*{animation:rise3d .55s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 0}
+main.flip3d>*:nth-child(2),main.flip3d .blocks>*:nth-child(2){animation-delay:.08s}
+main.flip3d>*:nth-child(3),main.flip3d .blocks>*:nth-child(3){animation-delay:.16s}
+main.flip3d>*:nth-child(4),main.flip3d .blocks>*:nth-child(4){animation-delay:.24s}
+main.flip3d>*:nth-child(n+5),main.flip3d .blocks>*:nth-child(n+5){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){main.flip3d,main.flip3d>*,main.flip3d .blocks>*{animation:none}}
 </style>
 </head>
 <body>
@@ -902,6 +912,8 @@ function renderNav() {
 
 function show(id, focus) {
   const m = $("#main");
+  if (id !== current) { m.classList.remove("flip3d"); void m.offsetWidth; m.classList.add("flip3d"); }
+  else m.classList.remove("flip3d");
   if (PAGS[id]) {
     current = id; m.style.cssText = sty(); m.innerHTML = PAGS[id]();
   } else {
