@@ -245,6 +245,8 @@ dl{margin:0}dt{font:700 17px var(--f-display);margin-top:14px}dd{margin:2px 0 0;
 @media (prefers-reduced-motion:reduce){.bar i,.meter i{transition:none}}
 /* Fons 3D animat: un núvol de punts i dues pilotes en filferro que giren darrere el contingut */
 #bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
+.dls{display:flex;flex-wrap:wrap;gap:8px}
+@media print{aside,#bg3d,.skip,.pn,#dn,.dls{display:none!important}body{display:block;background:#fff;color:#000}main{max-width:none;padding:0;animation:none!important;transform:none!important}main *{animation:none!important;opacity:1!important;transform:none!important}.b,.dg,.photo,.scene{break-inside:avoid}}
 aside,main{position:relative;z-index:1}
 /* Transició 3D entre pàgines: la pàgina entra girant com una porta i els blocs s'aixequen en cascada */
 @keyframes page3d{0%{opacity:0;transform:perspective(1400px) rotateY(-26deg) translate3d(90px,0,-220px) scale(.95)}60%{opacity:1}100%{opacity:1;transform:none}}
@@ -677,10 +679,11 @@ const ENLACES = [
   {titulo: "Centre Promotor d’Aprenentatge Servei", url: "https://www.aprenentatgeservei.cat/", consulta: ""},
   {titulo: "Gasol Foundation: estudi PASOS sobre activitat física i obesitat infantil", url: "https://gasolfoundation.org/", consulta: ""},
   {titulo: "UNESCO: educació", url: "https://www.unesco.org/en/education", consulta: ""},
-  {titulo: "TecnoCampus", url: "https://www.tecnocampus.cat/", consulta: ""}
+  {titulo: "TecnoCampus", url: "https://www.tecnocampus.cat/", consulta: ""},
+  {titulo: "Wikimedia Commons: banc d’imatges lliures d’on provenen algunes fotografies", url: "https://commons.wikimedia.org/", consulta: ""}
 ];
-ENLACES.forEach(e => { if (!e.consulta) e.consulta = "24/11/2026"; });
-const MATERIALS = ["Educació, pedagogia i didàctica: conceptes, diferències i relacions","Introducció al pensament crític","La mini-guia per al pensament crític (Paul i Elder)","Pensament crític i pedagogia crítica: coincidències, diferències i complementarietats","Models pedagògics: generalitats","La teoria de la tasca","Principis de les competències docents (parts 1 i 2)","Model d’Educació Esportiva","Model d’Educació d’Aventura","Model d’aprenentatge cooperatiu","Gamificació en l’educació física","Aprenentatge-servei en educació física","Pedagogia del contracte","Model d’autoconstrucció de materials","Els valors de l’esport: una perspectiva sociològica (Klaus Heinemann)","Els valors en l’Educació Física: el respecte; la cooperació i el treball en equip; l’esforç i la superació personal; l’autonomia i la responsabilitat; el joc net i la justícia; la igualtat i la inclusió"];
+ENLACES.forEach(e => { if (!e.consulta) e.consulta = "08/12/2026"; });
+const MATERIALS = ["Educació, pedagogia i didàctica: conceptes, diferències i relacions","Introducció al pensament crític","La mini-guia per al pensament crític (Paul i Elder)","Pensament crític i pedagogia crítica: coincidències, diferències i complementarietats","Models pedagògics: generalitats","La teoria de la tasca","Principis de les competències docents (parts 1 i 2)","Model d’Educació Esportiva","Model d’Educació d’Aventura","Model d’aprenentatge cooperatiu","Gamificació en l’educació física","Aprenentatge-servei en educació física","Pedagogia del contracte","Model d’autoconstrucció de materials","L’aprenentatge basat en problemes (ABP)","Els valors de l’esport: una perspectiva sociològica (Klaus Heinemann)","Els valors en l’Educació Física: el respecte; la cooperació i el treball en equip; l’esforç i la superació personal; l’autonomia i la responsabilitat; el joc net i la justícia; la igualtat i la inclusió"];
 
 
 const $ = s => document.querySelector(s);
@@ -920,19 +923,45 @@ const PAGS = {
     sec("Contacte", `<p>Pots escriure’ns per comentar els continguts, avisar d’un error o d’un enllaç trencat:</p><ul>${PERFILS.map(p => `<li>${esc(p.nom)}: <a href="mailto:${esc(p.mail)}">${esc(p.mail)}</a></li>`).join("")}</ul>`) +
     sec("Relació amb altres organitzacions", "<p>Els continguts provenen de les presentacions i els documents de l’assignatura del TecnoCampus, centre universitari adscrit a la Universitat Pompeu Fabra.</p>") +
     sec("Interessos i finançament", "<p>És un projecte acadèmic sense afany de lucre. No inclou publicitat ni rep finançament de cap entitat.</p>") +
-    sec("Objectiu i objectivitat", "<p>La web presenta els continguts del curs com a alternativa a l’aprenentatge clàssic. Resumeix els materials de l’assignatura i en cita les fonts a la bibliografia.</p>") + `</div>`,
+    sec("Objectiu i objectivitat", "<p>La web presenta els continguts del curs com a alternativa a l’aprenentatge clàssic. Resumeix els materials de l’assignatura i en cita les fonts a la bibliografia.</p><p><small>Última actualització: 8 de desembre de 2026.</small></p>") + `</div>`,
   ajuda: () => thead("Com funciona", "Ajuda", "Com treure partit a aquesta web.") + `<div class="blocks">` +
     sec("Navegar", "<p>Tria un tema al menú, agrupat per mòduls, o des de les targetes de l’Inici. Al final de cada tema pots anar a l’anterior o al següent. Al mòbil, el menú és a la part superior.</p>") +
     sec("Cercar", "<p>Escriu al cercador del menú: es filtren els temes que contenen aquella paraula als títols, als textos, a les taules o als conceptes clau.</p>") +
     sec("Esquemes i eines", "<p>Molts temes comencen amb un esquema. Alguns són interactius: al tema de classificacions pots triar una tasca i veure com es classifica, i al de regular la dificultat pots canviar l’espai, els participants, el material i el temps.</p>") +
     sec("Estudiar", "<p>Toca les targetes de conceptes clau per veure’n la definició. En acabar un tema, marca’l com a estudiat i la barra del menú s’actualitzarà. El progrés es guarda al teu navegador.</p>") +
     sec("Posar-te a prova", "<p>A «Posa’t a prova» hi ha preguntes de tot el temari amb correcció immediata. Si falles, cada resposta t’enllaça amb el tema que convé repassar.</p>") +
-    sec("Llegir millor", "<p>Pots canviar entre mode clar i fosc amb el botó del final del menú. Tota la web es pot fer servir amb el teclat.</p>") + `</div>`,
+    sec("Llegir millor", "<p>Pots canviar entre mode clar i fosc amb el botó del final del menú. Tota la web es pot fer servir amb el teclat.</p>") +
+    sec("Fitxers per descarregar", `<p>Endú-te el temari per estudiar sense connexió:</p><p class="dls"><button type="button" class="btn" onclick="descarrega('glossari')">Glossari (.csv)</button> <button type="button" class="btn" onclick="descarrega('resum')">Resum del temari (.txt)</button> <button type="button" class="btn" onclick="window.print()">Imprimeix o desa en PDF la pàgina actual</button></p><p><small>El glossari s’obre amb Excel o Google Sheets. Per desar un tema en PDF, obre’l i tria «Desa com a PDF» a la finestra d’impressió.</small></p>`) + `</div>`,
   bibliografia: () => thead("Fonts", "Bibliografia i webgrafia", "Fonts utilitzades en aquesta web.") + `<div class="blocks">` +
     sec("Materials del curs", `<ul>${MATERIALS.map(m => `<li>${esc(m)}</li>`).join("")}</ul>`) +
     sec("Bibliografia", `<ul>${BIBLIO.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`) +
     sec("Webgrafia i enllaços externs", `<ul>${ENLACES.map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.titulo)}</a> <small>Consultat el ${esc(e.consulta)}</small></li>`).join("")}</ul>`) + `</div>`
 };
+
+// Fitxers per descarregar, generats al moment a partir del temari
+function descarrega(tipus) {
+  let nom, mime, txt;
+  if (tipus === "glossari") {
+    const q = s => `"${String(s).replace(/"/g, '""')}"`;
+    const rows = [["Concepte", "Definició", "Tema", "Mòdul"]];
+    TEMAS.forEach(t => (t.k || []).forEach(([a, b]) => rows.push([a, b, t.t, MC[t.m].n])));
+    nom = "glossari-pedagogia-afe.csv"; mime = "text/csv;charset=utf-8"; txt = "﻿" + rows.map(r => r.map(q).join(";")).join("\r\n");
+  } else {
+    const out = ["PEDAGOGIA I PRINCIPIS DIDÀCTICS DE L’AFE: RESUM DEL TEMARI", "Martí Talamino i Hugo Prieto · " + location.href.split("#")[0], ""];
+    MODULS.forEach(([id, n]) => {
+      out.push("", "=".repeat(60), n.toUpperCase(), "=".repeat(60));
+      TEMAS.filter(t => t.m === id).forEach(t => {
+        out.push("", "## " + t.t, t.r, "");
+        t.s.forEach(([h, p]) => out.push("- " + h + ": " + p));
+        if (t.k && t.k.length) out.push("", "Conceptes clau: " + t.k.map(([a, b]) => a + " (" + b + ")").join("; "));
+      });
+    });
+    nom = "resum-temari-pedagogia-afe.txt"; mime = "text/plain;charset=utf-8"; txt = out.join("\r\n");
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], {type: mime})); a.download = nom;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
 
 function matches(t, q) {
   if (!q) return true;
