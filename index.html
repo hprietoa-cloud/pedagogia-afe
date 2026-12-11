@@ -922,7 +922,7 @@ const PAGS = {
   },
   autors: () => thead("Autoria", "Qui som", "Qui hi ha darrere d’aquesta web, amb quins interessos i com contactar-hi.") +
     `<div class="blocks">` + sec("Els autors", `<p>Som ${INFO.autors.map(esc).join(" i ")}, llicenciats en Ciències de l’Activitat Física i de l’Esport pel TecnoCampus (centre adscrit a la Universitat Pompeu Fabra) i experts en pedagogia de l’esport. Hem creat aquesta web per divulgar els continguts de l’assignatura Pedagogia i principis didàctics de l’AFE de manera visual i pràctica.</p>`) +
-    `<div class="pfs">${PERFILS.map(p => `<article class="pf" style="--c:${p.c}"><div class="top">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nom)}">` : `<div class="av">${AVATAR(...p.av)}</div>`}<div><h3>${esc(p.nom)}</h3><p class="rm">${esc(p.rol)}</p><p class="ml"><a href="${mailto(p.mail, "Consulta des de la web de Pedagogia")}" title="Escriu un correu a ${esc(p.nom)}">✉ ${esc(p.mail)}</a></p></div></div><div class="body"><span class="bd">${esc(p.badge)}</span><p class="sp">${esc(p.esp)}</p><p class="tx">${esc(p.text)}</p><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("")}</div>` +
+    `<div class="pfs">${PERFILS.map(p => `<article class="pf" style="--c:${p.c}"><div class="top">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nom)}">` : `<div class="av">${AVATAR(...p.av)}</div>`}<div><h3>${esc(p.nom)}</h3><p class="rm">${esc(p.rol)}</p><p class="ml"><a href="${mailto(p.mail, "Consulta des de la web de Pedagogia")}" ${NOU} title="Escriu un correu a ${esc(p.nom)}">✉ ${esc(p.mail)}</a></p></div></div><div class="body"><span class="bd">${esc(p.badge)}</span><p class="sp">${esc(p.esp)}</p><p class="tx">${esc(p.text)}</p><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("")}</div>` +
     sec("Contacte", `<p>Pots escriure’ns per comentar els continguts, avisar d’un error o d’un enllaç trencat. Fes clic en un botó i s’obrirà el teu correu amb el missatge preparat:</p>${CONTACTE("Consulta des de la web de Pedagogia")}`) +
     sec("Relació amb altres organitzacions", "<p>Els continguts provenen de les presentacions i els documents de l’assignatura del TecnoCampus, centre universitari adscrit a la Universitat Pompeu Fabra, impartida pels professors Marc Carmona i Jordi Flagueras.</p>") +
     sec("Interessos i finançament", "<p>És un projecte acadèmic sense afany de lucre. No inclou publicitat ni rep finançament de cap entitat.</p>") +
@@ -942,11 +942,13 @@ const PAGS = {
     sec("Webgrafia i enllaços externs", `<ul>${ENLACES.map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.titulo)}</a> <small>Consultat el ${esc(e.consulta)}</small></li>`).join("")}</ul>`) + `</div>`
 };
 
-// Enllaços de correu directes (s'obre el client de correu amb l'assumpte ja escrit)
-function mailto(to, assumpte) { return `mailto:${to}?subject=${encodeURIComponent(assumpte)}`; }
+// Enllaços de correu directes: obren la finestra de redacció de Gmail amb el destinatari i l'assumpte ja escrits
+function mailto(to, assumpte) { return `https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(to)}&amp;su=${encodeURIComponent(assumpte)}`; }
+const NOU = `target="_blank" rel="noopener"`;
 function CONTACTE(assumpte) {
-  return `<p class="dls ct">${PERFILS.map(p => `<a class="btn" href="${mailto(p.mail, assumpte)}">✉ Escriu a ${esc(p.nom)}</a>`).join("")}<a class="btn" href="${mailto(PERFILS.map(p => p.mail).join(","), assumpte)}">✉ Escriu-nos a tots dos</a></p>` +
-    `<ul class="ctl">${PERFILS.map(p => `<li>${esc(p.nom)}: <a href="${mailto(p.mail, assumpte)}">${esc(p.mail)}</a></li>`).join("")}</ul>`;
+  return `<p class="dls ct">${PERFILS.map(p => `<a class="btn" href="${mailto(p.mail, assumpte)}" ${NOU}>✉ Escriu a ${esc(p.nom)}</a>`).join("")}<a class="btn" href="${mailto(PERFILS.map(p => p.mail).join(","), assumpte)}" ${NOU}>✉ Escriu-nos a tots dos</a></p>` +
+    `<ul class="ctl">${PERFILS.map(p => `<li>${esc(p.nom)}: <a href="${mailto(p.mail, assumpte)}" ${NOU}>${esc(p.mail)}</a></li>`).join("")}</ul>` +
+    `<p><small>Els botons obren Gmail en una pestanya nova amb el correu preparat. Si no fas servir Gmail, copia l’adreça i escriu-nos des del teu correu.</small></p>`;
 }
 
 // Fitxers per descarregar, generats al moment a partir del temari
