@@ -922,8 +922,8 @@ const PAGS = {
   },
   autors: () => thead("Autoria", "Qui som", "Qui hi ha darrere d’aquesta web, amb quins interessos i com contactar-hi.") +
     `<div class="blocks">` + sec("Els autors", `<p>Som ${INFO.autors.map(esc).join(" i ")}, llicenciats en Ciències de l’Activitat Física i de l’Esport pel TecnoCampus (centre adscrit a la Universitat Pompeu Fabra) i experts en pedagogia de l’esport. Hem creat aquesta web per divulgar els continguts de l’assignatura Pedagogia i principis didàctics de l’AFE de manera visual i pràctica.</p>`) +
-    `<div class="pfs">${PERFILS.map(p => `<article class="pf" style="--c:${p.c}"><div class="top">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nom)}">` : `<div class="av">${AVATAR(...p.av)}</div>`}<div><h3>${esc(p.nom)}</h3><p class="rm">${esc(p.rol)}</p><p class="ml"><a href="mailto:${esc(p.mail)}">${esc(p.mail)}</a></p></div></div><div class="body"><span class="bd">${esc(p.badge)}</span><p class="sp">${esc(p.esp)}</p><p class="tx">${esc(p.text)}</p><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("")}</div>` +
-    sec("Contacte", `<p>Pots escriure’ns per comentar els continguts, avisar d’un error o d’un enllaç trencat:</p><ul>${PERFILS.map(p => `<li>${esc(p.nom)}: <a href="mailto:${esc(p.mail)}">${esc(p.mail)}</a></li>`).join("")}</ul>`) +
+    `<div class="pfs">${PERFILS.map(p => `<article class="pf" style="--c:${p.c}"><div class="top">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nom)}">` : `<div class="av">${AVATAR(...p.av)}</div>`}<div><h3>${esc(p.nom)}</h3><p class="rm">${esc(p.rol)}</p><p class="ml"><a href="${mailto(p.mail, "Consulta des de la web de Pedagogia")}" title="Escriu un correu a ${esc(p.nom)}">✉ ${esc(p.mail)}</a></p></div></div><div class="body"><span class="bd">${esc(p.badge)}</span><p class="sp">${esc(p.esp)}</p><p class="tx">${esc(p.text)}</p><ul class="tg">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("")}</div>` +
+    sec("Contacte", `<p>Pots escriure’ns per comentar els continguts, avisar d’un error o d’un enllaç trencat. Fes clic en un botó i s’obrirà el teu correu amb el missatge preparat:</p>${CONTACTE("Consulta des de la web de Pedagogia")}`) +
     sec("Relació amb altres organitzacions", "<p>Els continguts provenen de les presentacions i els documents de l’assignatura del TecnoCampus, centre universitari adscrit a la Universitat Pompeu Fabra, impartida pels professors Marc Carmona i Jordi Flagueras.</p>") +
     sec("Interessos i finançament", "<p>És un projecte acadèmic sense afany de lucre. No inclou publicitat ni rep finançament de cap entitat.</p>") +
     sec("Objectiu i objectivitat", "<p>La web presenta els continguts del curs com a alternativa a l’aprenentatge clàssic. Resumeix els materials de l’assignatura i en cita les fonts a la bibliografia.</p><p><small>Última actualització: 11 de desembre de 2026.</small></p>") + `</div>`,
@@ -934,12 +934,20 @@ const PAGS = {
     sec("Estudiar", "<p>Toca les targetes de conceptes clau per veure’n la definició. En acabar un tema, marca’l com a estudiat i la barra del menú s’actualitzarà. El progrés es guarda al teu navegador.</p>") +
     sec("Posar-te a prova", "<p>A «Posa’t a prova» hi ha preguntes de tot el temari amb correcció immediata. Si falles, cada resposta t’enllaça amb el tema que convé repassar.</p>") +
     sec("Llegir millor", "<p>Pots canviar entre mode clar i fosc amb el botó del final del menú. Tota la web es pot fer servir amb el teclat.</p>") +
-    sec("Fitxers per descarregar", `<p>Endú-te el temari per estudiar sense connexió:</p><p class="dls"><button type="button" class="btn" onclick="descarrega('glossari')">Glossari (.csv)</button> <button type="button" class="btn" onclick="descarrega('resum')">Resum del temari (.txt)</button> <button type="button" class="btn" onclick="window.print()">Imprimeix o desa en PDF la pàgina actual</button></p><p><small>El glossari s’obre amb Excel o Google Sheets. Per desar un tema en PDF, obre’l i tria «Desa com a PDF» a la finestra d’impressió.</small></p>`) + `</div>`,
+    sec("Fitxers per descarregar", `<p>Endú-te el temari per estudiar sense connexió:</p><p class="dls"><button type="button" class="btn" onclick="descarrega('glossari')">Glossari (.csv)</button> <button type="button" class="btn" onclick="descarrega('resum')">Resum del temari (.txt)</button> <button type="button" class="btn" onclick="window.print()">Imprimeix o desa en PDF la pàgina actual</button></p><p><small>El glossari s’obre amb Excel o Google Sheets. Per desar un tema en PDF, obre’l i tria «Desa com a PDF» a la finestra d’impressió.</small></p>`) +
+    sec("Més dubtes?", `<p>Si tens un dubte sobre el temari o sobre la web que no es resol aquí, o una consulta individual, escriu-nos. Et respondrem per correu tan aviat com puguem.</p>${CONTACTE("Dubte sobre la web de Pedagogia")}`) + `</div>`,
   bibliografia: () => thead("Fonts", "Bibliografia i webgrafia", "Fonts utilitzades en aquesta web.") + `<div class="blocks">` +
     sec("Materials del curs", `<ul>${MATERIALS.map(m => `<li>${esc(m)}</li>`).join("")}</ul>`) +
     sec("Bibliografia", `<ul>${BIBLIO.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`) +
     sec("Webgrafia i enllaços externs", `<ul>${ENLACES.map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.titulo)}</a> <small>Consultat el ${esc(e.consulta)}</small></li>`).join("")}</ul>`) + `</div>`
 };
+
+// Enllaços de correu directes (s'obre el client de correu amb l'assumpte ja escrit)
+function mailto(to, assumpte) { return `mailto:${to}?subject=${encodeURIComponent(assumpte)}`; }
+function CONTACTE(assumpte) {
+  return `<p class="dls ct">${PERFILS.map(p => `<a class="btn" href="${mailto(p.mail, assumpte)}">✉ Escriu a ${esc(p.nom)}</a>`).join("")}<a class="btn" href="${mailto(PERFILS.map(p => p.mail).join(","), assumpte)}">✉ Escriu-nos a tots dos</a></p>` +
+    `<ul class="ctl">${PERFILS.map(p => `<li>${esc(p.nom)}: <a href="${mailto(p.mail, assumpte)}">${esc(p.mail)}</a></li>`).join("")}</ul>`;
+}
 
 // Fitxers per descarregar, generats al moment a partir del temari
 function descarrega(tipus) {
